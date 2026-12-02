@@ -12,13 +12,18 @@ export const pool = mysql.createPool({
   connectionLimit: config.db.poolLimit,
   queueLimit: 0,
   enableKeepAlive: true,
-  timezone: 'Z', // store and read everything in UTC
-  dateStrings: true, // DATE columns come back as 'YYYY-MM-DD', no timezone shifting
-  supportBigNumbers: true, // BIGINT money columns stay exact
-  bigNumberStrings: false, // returned as numbers unless too large to be safe
+  timezone: 'Z', // DATETIME values are read and written as UTC
+  dateStrings: ['DATE'], // DATE columns come back as 'YYYY-MM-DD' strings, with no timezone shift
+  supportBigNumbers: true,
+  bigNumberStrings: false,
 });
 
-/** Run a parameterized query and return the rows (or the result header for writes). */
+// Every new connection uses UTC for NOW(), CURRENT_TIMESTAMP and DATE_ADD, matching the app
+pool.pool.on('connection', (connection) => {
+  connection.query("SET time_zone = '+00:00'");
+});
+
+/** Run a parameterized query. Returns rows for SELECT and a result header for writes. */
 export const query = async (sql, params = []) => {
   const [rows] = await pool.query(sql, params);
   return rows;

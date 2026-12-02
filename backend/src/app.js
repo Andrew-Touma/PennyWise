@@ -13,8 +13,9 @@ import routes from './routes/index.js';
 
 const app = express();
 
-// If you later deploy behind Nginx or a load balancer, add: app.set('trust proxy', 1);
+// Add app.set('trust proxy', 1) if the API is later placed behind Nginx or a load balancer.
 
+// Swagger is mounted before Helmet, whose default headers would block the Swagger page
 if (!config.isProd) {
   app.use(
     '/api-docs',

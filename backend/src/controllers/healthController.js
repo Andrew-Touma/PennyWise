@@ -2,7 +2,7 @@ import config from '../config/env.js';
 import AppError from '../utils/AppError.js';
 import asyncHandler from '../utils/asyncHandler.js';
 import { sendSuccess } from '../utils/response.js';
-import * as systemModel from '../models/systemModel.js';
+import * as systemModel from '../models/systemModels.js';
 
 export const getHealth = asyncHandler(async (req, res) => {
   try {

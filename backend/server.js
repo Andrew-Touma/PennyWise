@@ -2,6 +2,7 @@ import app from './src/app.js';
 import config from './src/config/env.js';
 import logger from './src/config/logger.js';
 import { pool, testConnection } from './src/config/db.js';
+import { startScheduler, stopScheduler } from './src/services/scheduler.js';
 
 const start = async () => {
   try {
@@ -10,13 +11,14 @@ const start = async () => {
 
     const server = app.listen(config.port, () => {
       logger.info(`Server running on port ${config.port} [${config.env}]`);
-      if (!config.isProd) {
-        logger.info(`Swagger docs: http://localhost:${config.port}/api-docs`);
-      }
+      if (!config.isProd) logger.info(`Swagger docs: http://localhost:${config.port}/api-docs`);
     });
+
+    startScheduler();
 
     const shutdown = (signal) => {
       logger.info(`${signal} received, shutting down`);
+      stopScheduler();
       server.close(async () => {
         await pool.end();
         process.exit(0);

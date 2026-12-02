@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import winston from 'winston';
@@ -5,9 +6,9 @@ import config from './env.js';
 
 const { createLogger, format, transports } = winston;
 
-// __dirname does not exist in ES modules, so we rebuild it
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const logDir = path.join(__dirname, '..', '..', 'logs');
+fs.mkdirSync(logDir, { recursive: true });
 
 const devConsoleFormat = format.combine(
   format.colorize(),
@@ -27,7 +28,7 @@ const logger = createLogger({
   ],
 });
 
-// Lets morgan write HTTP request logs through winston
+// Lets morgan write HTTP request lines through winston
 logger.stream = { write: (message) => logger.http(message.trim()) };
 
 export default logger;

@@ -8,7 +8,7 @@ const MYSQL_ERRORS = {
   ER_ROW_IS_REFERENCED_2: ['This record is still used by other data', 409, 'RECORD_IN_USE'],
 };
 
-/** Turn known library/database errors into AppErrors. Returns null for unknown errors. */
+/** Turns known library and database errors into AppErrors. Returns null for unknown errors. */
 const normalizeError = (err) => {
   if (err instanceof AppError) return err;
   if (MYSQL_ERRORS[err.code]) return new AppError(...MYSQL_ERRORS[err.code]);
@@ -17,6 +17,12 @@ const normalizeError = (err) => {
   }
   if (err.type === 'entity.too.large') {
     return new AppError('Request body is too large', 413, 'PAYLOAD_TOO_LARGE');
+  }
+  if (err.name === 'MulterError') {
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      return new AppError('File is larger than the allowed size', 413, 'FILE_TOO_LARGE');
+    }
+    return new AppError(`Upload rejected: ${err.message}`, 400, 'UPLOAD_ERROR');
   }
   return null;
 };

@@ -10,6 +10,19 @@ const swaggerSpec = swaggerJsdoc({
       description: 'REST API for the Expense Tracker (Web Programming I, Antonine University)',
     },
     servers: [{ url: `http://localhost:${config.port}/api/v1` }],
+    tags: [
+      { name: 'System' },
+      { name: 'Auth' },
+      { name: 'Categories' },
+      { name: 'Rates' },
+      { name: 'Expenses' },
+      { name: 'Receipts' },
+      { name: 'Budgets' },
+      { name: 'Schedules' },
+      { name: 'Admin' },
+      { name: 'Support' },
+      { name: 'Reports' },
+    ],
     components: {
       securitySchemes: {
         bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
@@ -32,7 +45,6 @@ const swaggerSpec = swaggerJsdoc({
       },
     },
   },
-  // Relative to the project root, where "npm run dev" starts the app
   apis: ['./src/routes/*.js'],
 });
 
