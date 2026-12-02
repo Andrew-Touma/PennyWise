@@ -3,6 +3,7 @@ import { api, errorText } from "../config/api";
 import { today } from "../config/format";
 import useQuery from "../config/useQuery";
 import State from "../components/State";
+import PasswordInput from "../components/PasswordInput";
 
 export default function Account({ user, rates, onLogout }) {
   const [revision, setRevision] = useState(0);
@@ -54,26 +55,26 @@ export default function Account({ user, rates, onLogout }) {
               });
             }}
           >
-            <label>
-              Current password
-              <input
-                type="password"
+            <div className="field">
+              <label htmlFor="currentPassword">Current password</label>
+              <PasswordInput
+                id="currentPassword"
                 name="currentPassword"
                 autoComplete="current-password"
                 required
               />
-            </label>
-            <label>
-              New password
-              <input
+            </div>
+            <div className="field">
+              <label htmlFor="newPassword">New password</label>
+              <PasswordInput
+                id="newPassword"
                 name="newPassword"
                 autoComplete="new-password"
-                type="password"
                 required
                 pattern="(?=.*[A-Za-z])(?=.*[0-9]).{10,72}"
               />
               <small>10–72 characters, including a letter and a number.</small>
-            </label>
+            </div>
             <button disabled={busy}>Update password</button>
           </form>
         </section>

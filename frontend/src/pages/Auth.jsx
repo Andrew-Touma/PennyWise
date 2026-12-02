@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Brand from "../components/Brand";
 import { api, errorText, setToken } from "../config/api";
+import PasswordInput from "../components/PasswordInput";
 
 export const authTitles = {
   login: "Welcome back",
@@ -133,10 +134,10 @@ export default function Auth({ mode, onLogin }) {
               </label>
             )}
             {needsPassword && (
-              <label>
-                Password
-                <input
-                  type="password"
+              <div className="field">
+                <label htmlFor="password">Password</label>
+                <PasswordInput
+                  id="password"
                   name="password"
                   autoComplete={
                     mode === "login" ? "current-password" : "new-password"
@@ -155,7 +156,7 @@ export default function Auth({ mode, onLogin }) {
                     10–72 characters, including a letter and a number.
                   </small>
                 )}
-              </label>
+              </div>
             )}
             {mode === "login" && (
               <Link className="forgot" to="/forgot-password">
