@@ -294,3 +294,10 @@ table tbody tr:hover { background: #f3faf6; }
   cursor: pointer;
 }
 .password-toggle:hover, .password-toggle:focus-visible { opacity: 1; }
+.forgot {
+  display: block;
+  justify-self: end;
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
